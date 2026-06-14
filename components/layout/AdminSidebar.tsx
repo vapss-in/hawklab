@@ -11,6 +11,12 @@ import {
   BookOpen,
   Users,
   LogOut,
+  FileText,
+  Settings,
+  Ticket,
+  FileDigit,
+  UserCircle,
+  ShieldAlert,
 } from 'lucide-react'
 import Logo from '@/components/ui/Logo'
 import { getSupabaseClient } from '@/lib/supabase'
@@ -36,6 +42,13 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Services',    href: '/admin/services',     icon: Briefcase },
   { label: 'Blog',        href: '/admin/blog',         icon: BookOpen },
   { label: 'Freelancers', href: '/admin/freelancers',  icon: Users },
+  { label: 'Clients',     href: '/admin/clients',      icon: Users },
+  { label: 'Tickets',     href: '/admin/tickets',      icon: Ticket },
+  { label: 'Invoices',    href: '/admin/invoices',     icon: FileDigit },
+  { label: 'Audit Logs',  href: '/admin/audit_logs',   icon: FileText },
+  { label: 'Settings',    href: '/admin/settings',     icon: Settings },
+  { label: 'RBAC',        href: '/admin/rbac',         icon: ShieldAlert },
+  { label: 'Profile',     href: '/admin/profile',      icon: UserCircle },
 ]
 
 export default function AdminSidebar({ userEmail, pendingBookings = 0, unreadContacts = 0 }: AdminSidebarProps) {

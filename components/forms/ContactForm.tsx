@@ -21,10 +21,16 @@ const SERVICE_OPTIONS = [
   'CCTV & Intercom',
   'Server Setup',
   'Data Recovery',
+  'Product Quote',
   'Other',
 ]
 
-export default function ContactForm() {
+interface ContactFormProps {
+  defaultValues?: Partial<ContactFormData>
+  onSuccess?: () => void
+}
+
+export default function ContactForm({ defaultValues, onSuccess }: ContactFormProps = {}) {
   const {
     register,
     handleSubmit,
@@ -32,6 +38,13 @@ export default function ContactForm() {
     reset,
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
+    defaultValues: {
+      name: defaultValues?.name ?? '',
+      email: defaultValues?.email ?? '',
+      phone: defaultValues?.phone ?? '',
+      service_interest: defaultValues?.service_interest ?? '',
+      message: defaultValues?.message ?? '',
+    },
   })
 
   async function onSubmit(data: ContactFormData) {
@@ -43,8 +56,9 @@ export default function ContactForm() {
       })
       const json = await res.json()
       if (!res.ok) throw new Error(json.error ?? 'Submission failed')
-      toast.success('Message sent! We\'ll get back to you within 24 hours.')
+      toast.success("Message sent! We'll get back to you within 24 hours.")
       reset()
+      if (onSuccess) onSuccess()
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Something went wrong')
     }

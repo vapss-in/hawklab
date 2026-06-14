@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from '@/lib/config'
 
 export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname
@@ -8,40 +9,48 @@ export async function proxy(request: NextRequest) {
   const requestHeaders = new Headers(request.headers)
   requestHeaders.set('x-pathname', pathname)
 
-  // Skip auth check for the login page itself
-  if (pathname === '/admin/login') {
-    return NextResponse.next({ request: { headers: requestHeaders } })
-  }
+  // We will check auth even for the login page to redirect them to /admin if already logged in
 
-  const response = NextResponse.next({ request: { headers: requestHeaders } })
+  let supabaseResponse = NextResponse.next({ request: { headers: requestHeaders } })
 
   const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY,
     {
       cookies: {
         getAll() {
           return request.cookies.getAll()
         },
         setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value, options }) => {
-            response.cookies.set(name, value, options)
+          cookiesToSet.forEach(({ name, value, options }) => request.cookies.set(name, value))
+          supabaseResponse = NextResponse.next({
+            request,
           })
+          // Preserve our custom header in the new response
+          supabaseResponse.headers.set('x-pathname', pathname)
+          cookiesToSet.forEach(({ name, value, options }) =>
+            supabaseResponse.cookies.set(name, value, options)
+          )
         },
       },
     }
   )
 
   const {
-    data: { session },
-  } = await supabase.auth.getSession()
+    data: { user },
+  } = await supabase.auth.getUser()
 
-  if (!session) {
+  if (!user && pathname !== '/admin/login') {
     const loginUrl = new URL('/admin/login', request.url)
     return NextResponse.redirect(loginUrl)
   }
 
-  return response
+  if (user && pathname === '/admin/login') {
+    const adminUrl = new URL('/admin', request.url)
+    return NextResponse.redirect(adminUrl)
+  }
+
+  return supabaseResponse
 }
 
 export const config = {

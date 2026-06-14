@@ -159,14 +159,14 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="tel:+919000000000"
+                  href="tel:+919500618899"
                   className="flex items-center gap-3 text-sm transition-colors duration-200"
                   style={{ color: 'rgba(255,255,255,0.6)' }}
                   onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
                   onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,0.6)')}
                 >
                   <Phone size={14} style={{ color: '#185FA5' }} />
-                  +91 90000 00000
+                  +91 95006 18899
                 </a>
               </li>
               <li>
@@ -187,7 +187,7 @@ export default function Footer() {
               </li>
             </ul>
             <a
-              href="https://wa.me/919000000000?text=Hi+HawkLab%2C+I+need+IT+support."
+              href="https://wa.me/919500618899?text=Hi+HawkLab%2C+I+need+IT+support."
               target="_blank"
               rel="noopener noreferrer"
               className="mt-6 w-full flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-medium text-white transition-opacity hover:opacity-90"

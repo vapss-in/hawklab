@@ -49,14 +49,14 @@ export default function BookingPage() {
               <div className="card p-5 space-y-3">
                 <p className="text-xs t-label mb-1">Prefer to call?</p>
                 <a
-                  href="tel:+919999999999"
+                  href="tel:+919500618899"
                   className="flex items-center gap-2 text-sm text-[var(--fg)] hover:text-[var(--hawk-amber)] transition-colors"
                 >
                   <Phone className="w-4 h-4" />
-                  +91 99999 99999
+                  +91 95006 18899
                 </a>
                 <a
-                  href="https://wa.me/919999999999"
+                  href="https://wa.me/919500618899"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 text-sm text-green-400 hover:text-green-300 transition-colors"

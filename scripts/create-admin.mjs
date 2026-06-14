@@ -23,7 +23,7 @@ const supabase = createClient(supabaseUrl, supabaseServiceKey, {
 
 async function createAdminUser() {
   const email = 'admin@hawklab.in'
-  const password = 'Admin@123!!'
+  const password = 'Manifest@2026!!'
 
   console.log(`Creating/Updating admin account: ${email}...`)
 

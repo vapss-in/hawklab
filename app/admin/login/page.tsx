@@ -25,12 +25,24 @@ export default function AdminLoginPage() {
   })
 
   async function onSubmit(data: LoginFormData) {
+    console.log('[Login] form submit fired with data:', { email: data.email })
     setError(null)
-    const { error: err } = await getSupabaseClient().auth.signInWithPassword({
+    
+    console.log('[Login] calling signInWithPassword...')
+    const { data: authData, error: err } = await getSupabaseClient().auth.signInWithPassword({
       email: data.email,
       password: data.password,
     })
-    if (err) { setError('Invalid email or password.'); return }
+    
+    console.log('[Login] auth response:', { authData, err })
+    
+    if (err) { 
+      console.error('[Login] auth error:', err.message)
+      setError(err.message || 'Invalid email or password.')
+      return 
+    }
+    
+    console.log('[Login] auth success, pushing to /admin')
     router.push('/admin')
     router.refresh()
   }

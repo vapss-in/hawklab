@@ -34,7 +34,7 @@ export default function GlobalError({ reset }: Props) {
           </Link>
         </div>
         <a
-          href="https://wa.me/919000000000?text=Hi+HawkLab%2C+I+encountered+an+error+on+your+website."
+          href="https://wa.me/919500618899?text=Hi+HawkLab%2C+I+encountered+an+error+on+your+website."
           target="_blank"
           rel="noopener noreferrer"
           className="mt-6 block text-sm text-green-400 hover:underline"

@@ -14,9 +14,9 @@ const CONTACT_CARDS = [
   {
     icon: Phone,
     label: 'Phone',
-    value: '+91 99999 99999',
+    value: '+91 95006 18899',
     sub: 'Mon – Sat · 9 AM – 8 PM',
-    href: 'tel:+919999999999',
+    href: 'tel:+919500618899',
     iconClass: 'icon-blue',
   },
   {
@@ -32,7 +32,7 @@ const CONTACT_CARDS = [
     label: 'WhatsApp',
     value: 'Chat for fastest response',
     sub: 'Usually responds in minutes',
-    href: 'https://wa.me/919999999999?text=Hi%20HawkLab%2C%20I%20need%20IT%20support.',
+    href: 'https://wa.me/919500618899?text=Hi%20HawkLab%2C%20I%20need%20IT%20support.',
     iconClass: 'text-green-400',
   },
   {

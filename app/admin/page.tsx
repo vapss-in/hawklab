@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Dashboard — Admin' }
 
 type Booking = Database['public']['Tables']['bookings']['Row']
 
-const STATUS_BADGE: Record<Booking['status'], string> = {
+const STATUS_BADGE: Record<string, string> = {
   pending:    'badge-amber',
   in_progress:'badge-blue',
   resolved:   'badge-green',
@@ -111,11 +111,11 @@ export default async function AdminPage() {
                   <td className="px-4 py-3 text-white">{b.name}</td>
                   <td className="px-4 py-3 t-muted">{b.service_type}</td>
                   <td className="px-4 py-3">
-                    <span className={`${STATUS_BADGE[b.status as keyof typeof STATUS_BADGE] ?? 'badge-gray'} capitalize`}>
-                      {b.status.replace('_', ' ')}
+                    <span className={`${STATUS_BADGE[b.status || 'pending'] ?? 'badge-gray'} capitalize`}>
+                      {(b.status || 'pending').replace('_', ' ')}
                     </span>
                   </td>
-                  <td className="px-4 py-3 t-muted text-xs">{formatDate(b.created_at)}</td>
+                  <td className="px-4 py-3 t-muted text-xs">{formatDate(b.created_at || new Date().toISOString())}</td>
                   <td className="px-4 py-3">
                     <Link
                       href={`/admin/bookings`}

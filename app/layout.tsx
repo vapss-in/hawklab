@@ -105,6 +105,7 @@ export default function RootLayout({
         />
       </head>
       <body
+        suppressHydrationWarning
         className="antialiased overflow-x-hidden"
         style={{ fontFamily: "var(--font-dm-sans, system-ui)" }}
       >

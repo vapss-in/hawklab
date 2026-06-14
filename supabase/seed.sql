@@ -20,3 +20,24 @@ insert into public.products (name, brand, category, price, specs, in_stock) valu
   ('HP Pavilion 15', 'HP', 'Laptops', 54999, '{"processor": "AMD Ryzen 5 7520U", "ram": "8GB DDR5", "storage": "512GB SSD", "display": "15.6\" FHD", "os": "Windows 11 Home"}', true),
   ('PowerEdge T150', 'Dell', 'Servers', 124999, '{"processor": "Intel Xeon E-2314", "ram": "16GB ECC DDR4", "storage": "2TB SATA", "form_factor": "Tower", "os": "No OS"}', true),
   ('SG300-28 Managed Switch', 'Cisco', 'Networking', 18999, '{"ports": "28 x GbE", "type": "Managed", "layer": "L3", "poe": false}', true);
+
+-- Roles
+insert into public.roles (name, description) values
+  ('admin', 'Super Administrator with full access'),
+  ('staff', 'Staff member with limited access'),
+  ('user', 'Default regular user')
+on conflict (name) do nothing;
+
+-- Permissions
+insert into public.permissions (name, description) values
+  ('manage_users', 'Can manage all users and roles'),
+  ('manage_content', 'Can manage blogs, services, products'),
+  ('manage_settings', 'Can manage global settings'),
+  ('view_audit_logs', 'Can view audit logs')
+on conflict (name) do nothing;
+
+-- Settings
+insert into public.settings (key, value, description) values
+  ('site_config', '{"site_name": "HawkLab", "contact_email": "support@hawklab.in", "maintenance_mode": false}', 'Global site configuration'),
+  ('notification_preferences', '{"email_alerts_enabled": true}', 'Global notification preferences')
+on conflict (key) do nothing;

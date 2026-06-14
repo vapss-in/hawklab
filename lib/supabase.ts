@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { createBrowserClient } from '@supabase/ssr'
 // ✅ FIXED: Use lib/config.ts instead of raw process.env access
 import { SUPABASE_URL, SUPABASE_ANON_KEY, getServiceRoleKey } from '@/lib/config'
 
@@ -7,7 +8,7 @@ let _client: SupabaseClient | null = null
 
 export function getSupabaseClient(): SupabaseClient {
   if (!_client) {
-    _client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    _client = createBrowserClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   }
   return _client
 }

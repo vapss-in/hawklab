@@ -84,7 +84,7 @@ export default function FloatingActions() {
         </AnimatePresence>
 
         <a
-          href="https://wa.me/919000000000?text=Hi+HawkLab%2C+I+need+IT+support."
+          href="https://wa.me/919500618899?text=Hi+HawkLab%2C+I+need+IT+support."
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"

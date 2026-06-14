@@ -7,18 +7,18 @@ import type { Database } from '@/types/database'
 import { toast } from 'sonner'
 
 type Booking = Database['public']['Tables']['bookings']['Row']
-type Status = Booking['status']
+type Status = NonNullable<Booking['status']>
 
 const ALL_STATUSES: Status[] = ['pending', 'in_progress', 'resolved', 'cancelled']
 
-const STATUS_LABEL: Record<Status, string> = {
+const STATUS_LABEL: Record<string, string> = {
   pending:    'Pending',
   in_progress:'In Progress',
   resolved:   'Resolved',
   cancelled:  'Cancelled',
 }
 
-const STATUS_BADGE: Record<Status, string> = {
+const STATUS_BADGE: Record<string, string> = {
   pending:    'badge-amber',
   in_progress:'badge-blue',
   resolved:   'badge-green',
@@ -59,7 +59,7 @@ export default function AdminBookingsClient({ initial }: { initial: Booking[] })
       return
     }
     setBookings((prev) => prev.map((b) => (b.id === id ? { ...b, status } : b)))
-    toast.success(`Status updated to ${STATUS_LABEL[status]}`)
+    toast.success(`Status updated to ${STATUS_LABEL[status || 'pending']}`)
   }
 
   async function saveNotes() {
@@ -131,7 +131,7 @@ export default function AdminBookingsClient({ initial }: { initial: Booking[] })
                 fontFamily: 'var(--font-dm-sans)',
               }}
             >
-              {s === 'all' ? 'All' : STATUS_LABEL[s]}
+              {s === 'all' ? 'All' : (STATUS_LABEL[s] || s)}
             </button>
           ))}
         </div>
@@ -173,9 +173,9 @@ export default function AdminBookingsClient({ initial }: { initial: Booking[] })
                     {/* Inline status select */}
                     <div className="relative inline-block">
                       <select
-                        value={b.status}
+                        value={b.status || 'pending'}
                         onChange={(e) => updateStatus(b.id, e.target.value as Status)}
-                        className={`${STATUS_BADGE[b.status]} appearance-none pr-6 cursor-pointer text-xs rounded-full`}
+                        className={`${STATUS_BADGE[b.status || 'pending']} appearance-none pr-6 cursor-pointer text-xs rounded-full`}
                         style={{
                           background: 'transparent',
                           border: 'none',
@@ -185,14 +185,14 @@ export default function AdminBookingsClient({ initial }: { initial: Booking[] })
                       >
                         {ALL_STATUSES.map((s) => (
                           <option key={s} value={s} style={{ background: '#0A0D13', color: '#ffffff' }}>
-                            {STATUS_LABEL[s]}
+                            {STATUS_LABEL[s] || s}
                           </option>
                         ))}
                       </select>
                       <ChevronDown size={10} className="absolute right-1 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: 'var(--text-3)' }} />
                     </div>
                   </td>
-                  <td className="px-4 py-3 t-muted text-xs whitespace-nowrap">{formatDate(b.created_at)}</td>
+                  <td className="px-4 py-3 t-muted text-xs whitespace-nowrap">{formatDate(b.created_at || new Date().toISOString())}</td>
                   <td className="px-4 py-3">
                     <button
                       onClick={() => setNotesDialog({ id: b.id, notes: b.technician_notes ?? '' })}
