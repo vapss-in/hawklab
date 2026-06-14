@@ -11,15 +11,6 @@ export const metadata: Metadata = {
     'Browse laptops, desktops, servers, networking hardware and IT accessories available through HawkLab in Coimbatore. Request a quote today.',
 }
 
-const PLACEHOLDER_PRODUCTS = [
-  { id: '1', name: 'Dell Latitude 3420', brand: 'Dell', category: 'Laptops', price: 42500, specs: { 'Processor': 'Core i5 11th Gen', 'RAM': '8GB', 'Storage': '512GB SSD' }, image_url: null, in_stock: true, created_at: new Date().toISOString() },
-  { id: '2', name: 'HP ProDesk 400 G7', brand: 'HP', category: 'Desktops', price: 38000, specs: { 'Processor': 'Core i3 10th Gen', 'RAM': '8GB', 'Storage': '1TB HDD' }, image_url: null, in_stock: true, created_at: new Date().toISOString() },
-  { id: '3', name: 'Cisco C9200L-48P-4G', brand: 'Cisco', category: 'Networking', price: 125000, specs: { 'Ports': '48 PoE+', 'Uplink': '4x 1G SFP' }, image_url: null, in_stock: false, created_at: new Date().toISOString() },
-  { id: '4', name: 'Logitech MX Master 3S', brand: 'Logitech', category: 'Accessories', price: 8995, specs: { 'Type': 'Wireless Mouse', 'Sensor': '8000 DPI' }, image_url: null, in_stock: true, created_at: new Date().toISOString() },
-  { id: '5', name: 'Dell PowerEdge T150', brand: 'Dell', category: 'Servers', price: 95000, specs: { 'Processor': 'Xeon E-2314', 'RAM': '16GB', 'Storage': '2TB HDD' }, image_url: null, in_stock: true, created_at: new Date().toISOString() },
-  { id: '6', name: 'Ubiquiti UniFi U6 Lite', brand: 'Ubiquiti', category: 'Networking', price: 11500, specs: { 'Type': 'Wi-Fi 6 AP', 'Speed': '1.5 Gbps' }, image_url: null, in_stock: true, created_at: new Date().toISOString() },
-]
-
 export default async function ProductsPage() {
   const supabase = await createSupabaseServerClient()
   
@@ -29,8 +20,7 @@ export default async function ProductsPage() {
     .select('*')
     .order('created_at', { ascending: false })
   
-  // Use DB products if available, else fallback to placeholders
-  const products = (dbProducts && dbProducts.length > 0) ? dbProducts : PLACEHOLDER_PRODUCTS
+  const products = dbProducts || []
 
   return (
     <>

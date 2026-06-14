@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { CalendarCheck, Play, ChevronRight } from 'lucide-react'
+import { CalendarCheck, Play, ChevronRight, Users } from 'lucide-react'
 import TypeWriter from '@/components/ui/TypeWriter'
 import MagneticButton from '@/components/ui/MagneticButton'
 import AnimatedCounter from '@/components/ui/AnimatedCounter'
@@ -118,6 +118,12 @@ export default function Hero() {
             <MagneticButton className="btn-ghost btn-lg">
               <Play size={18} />
               View Services
+            </MagneticButton>
+          </Link>
+          <Link href="/partner">
+            <MagneticButton className="btn-dark btn-lg">
+              <Users size={18} />
+              Join HawkLab
             </MagneticButton>
           </Link>
         </motion.div>

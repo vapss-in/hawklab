@@ -1,8 +1,17 @@
 import type { Metadata } from 'next'
+import { createSupabaseServerClient } from '@/lib/supabase-server'
+import BlogClient from './BlogClient'
 
 export const metadata: Metadata = { title: 'Blog Posts — Admin' }
 
-export default function AdminBlogPage() {
+export default async function AdminBlogPage() {
+  const supabase = await createSupabaseServerClient()
+
+  const { data: blogs, error } = await supabase
+    .from('blogs')
+    .select('*')
+    .order('created_at', { ascending: false })
+
   return (
     <div className="p-6 md:p-8">
       <div className="mb-8">
@@ -17,17 +26,13 @@ export default function AdminBlogPage() {
         </p>
       </div>
 
-      <div className="bg-[var(--card-bg)] rounded-2xl p-12 border border-[var(--border)] text-center">
-        <div className="max-w-md mx-auto">
-          <h3 className="text-lg font-semibold text-white mb-2" style={{ fontFamily: 'var(--font-syne)' }}>
-            Coming Soon
-          </h3>
-          <p className="text-[var(--text-2)] text-sm leading-relaxed">
-            The blog management interface is currently under development. 
-            You will soon be able to create, edit, and publish posts directly from here.
-          </p>
+      {error && (
+        <div className="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800 rounded-xl p-4 mb-6">
+          <p className="text-red-600 dark:text-red-400 text-sm">{error.message}</p>
         </div>
-      </div>
+      )}
+
+      <BlogClient initialData={blogs || []} />
     </div>
   )
 }

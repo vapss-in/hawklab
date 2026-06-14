@@ -1,8 +1,17 @@
 import type { Metadata } from 'next'
+import { createSupabaseServerClient } from '@/lib/supabase-server'
+import FreelancersClient from './FreelancersClient'
 
 export const metadata: Metadata = { title: 'Freelancer Applications — Admin' }
 
-export default function AdminFreelancersPage() {
+export default async function AdminFreelancersPage() {
+  const supabase = await createSupabaseServerClient()
+
+  const { data: applications, error } = await supabase
+    .from('freelancer_applications')
+    .select('*')
+    .order('created_at', { ascending: false })
+
   return (
     <div className="p-6 md:p-8">
       <div className="mb-8">
@@ -17,17 +26,13 @@ export default function AdminFreelancersPage() {
         </p>
       </div>
 
-      <div className="bg-[var(--card-bg)] rounded-2xl p-12 border border-[var(--border)] text-center">
-        <div className="max-w-md mx-auto">
-          <h3 className="text-lg font-semibold text-white mb-2" style={{ fontFamily: 'var(--font-syne)' }}>
-            Feature Pending
-          </h3>
-          <p className="text-[var(--text-2)] text-sm leading-relaxed">
-            The freelancer recruitment portal is being integrated. 
-            Upcoming features include application tracking, portfolio reviews, and onboarding workflows.
-          </p>
+      {error && (
+        <div className="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800 rounded-xl p-4 mb-6">
+          <p className="text-red-600 dark:text-red-400 text-sm">{error.message}</p>
         </div>
-      </div>
+      )}
+
+      <FreelancersClient initialData={applications || []} />
     </div>
   )
 }

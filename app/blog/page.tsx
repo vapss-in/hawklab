@@ -7,6 +7,7 @@ import Link from 'next/link'
 import SectionHeader from '@/components/ui/SectionHeader'
 import { SafeImage } from '@/components/ui/SafeImage'
 import { ArrowUpRight, Clock } from 'lucide-react'
+import { createSupabaseServerClient } from '@/lib/supabase-server'
 
 export const metadata: Metadata = {
   title: 'Blog',
@@ -14,41 +15,20 @@ export const metadata: Metadata = {
     'Tips, guides and insights on IT support, laptop repair, networking, software development and automation from the HawkLab team.',
 }
 
-const PLACEHOLDER_POSTS = [
-  {
-    slug: 'how-to-extend-laptop-life',
-    title: 'How to Extend the Life of Your Laptop',
-    excerpt: 'Simple maintenance habits — cleaning vents, managing battery health and keeping drivers updated — can add years to your laptop\'s life.',
-   thumbnail: null,
-    tags: ['Laptop', 'Maintenance', 'Tips'],
-    readingTime: 4,
-    publishedAt: '2026-01-15',
-  },
-  {
-    slug: 'why-your-business-needs-amc',
-    title: 'Why Your Business Needs an IT Annual Maintenance Contract',
-    excerpt: 'Reactive IT support is expensive and unpredictable. An AMC gives you proactive monitoring, priority response, and predictable costs.',
-   thumbnail: null,
-    tags: ['AMC', 'Business', 'IT Support'],
-    readingTime: 5,
-    publishedAt: '2026-02-03',
-  },
-  {
-    slug: 'cctv-buyer-guide-2026',
-    title: "CCTV Buyer's Guide 2026: What to Look for in a Surveillance System",
-    excerpt: 'Not all CCTV systems are equal. Learn about resolution, night vision, storage options and remote viewing before you buy.',
-   thumbnail: null,
-    tags: ['CCTV', 'Security', 'Guide'],
-    readingTime: 6,
-    publishedAt: '2026-02-20',
-  },
-]
-
 function formatDate(dateStr: string) {
   return new Date(dateStr).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const supabase = await createSupabaseServerClient()
+  const { data: posts } = await supabase
+    .from('blogs')
+    .select('*')
+    .eq('is_published', true)
+    .order('published_at', { ascending: false })
+
+  const blogPosts = posts || []
+
   return (
     <>
       <Navbar />
@@ -71,30 +51,30 @@ export default function BlogPage() {
           <div className="wrap">
             <SectionHeader label="Latest posts" title="Articles & guides" align="center" />
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 mt-12">
-              {PLACEHOLDER_POSTS.map(({ slug, title, excerpt, thumbnail, tags, readingTime, publishedAt }) => (
+              {blogPosts.map(({ slug, title, excerpt, og_image_url, tags, reading_time, published_at }) => (
                 <Link
                   key={slug}
                   href={`/blog/${slug}`}
                   className="group card card-hover overflow-hidden flex flex-col"
                 >
                   {/* Cover Image */}
-                  {thumbnail ? (
+                  {og_image_url ? (
                     <SafeImage
-                      src={thumbnail}
+                      src={og_image_url}
                       alt={title}
                       width={400}
                       height={160}
                       className="h-36 w-full object-cover shrink-0"
                     />
                   ) : (
-                    <div className="h-36 bg-hero bg-dot-grid flex items-center justify-center shrink-0">
+                    <div className="h-36 bg-hero bg-dot-grid flex items-center justify-center shrink-0 border-b border-[var(--border)]">
                       <span className="font-display text-5xl font-bold opacity-10">HL</span>
                     </div>
                   )}
 
                   <div className="p-5 flex flex-col flex-1">
                     <div className="flex flex-wrap gap-1 mb-3">
-                      {tags.map((tag) => (
+                      {(tags || []).map((tag: string) => (
                         <span key={tag} className="badge-blue text-[10px]">{tag}</span>
                       ))}
                     </div>
@@ -105,13 +85,18 @@ export default function BlogPage() {
                     <div className="flex items-center justify-between">
                       <p className="text-xs t-muted flex items-center gap-1">
                         <Clock className="w-3 h-3" />
-                        {readingTime} min · {formatDate(publishedAt)}
+                        {reading_time || 5} min · {formatDate(published_at || new Date().toISOString())}
                       </p>
                       <ArrowUpRight className="w-4 h-4 text-[var(--hawk-blue)] opacity-0 group-hover:opacity-100 transition-opacity" />
                     </div>
                   </div>
                 </Link>
               ))}
+              {blogPosts.length === 0 && (
+                <div className="col-span-full text-center py-12">
+                  <p className="t-muted">No posts yet. Check back soon!</p>
+                </div>
+              )}
             </div>
           </div>
         </section>
