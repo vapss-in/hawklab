@@ -37,9 +37,9 @@ export function getServiceRoleKey(): string {
   return requireEnv('SUPABASE_SERVICE_ROLE_KEY')
 }
 
-/** Resend API key — server only */
+/** Resend API key — server only (optional, mocks if missing) */
 export function getResendApiKey(): string {
-  return requireEnv('RESEND_API_KEY')
+  return process.env.RESEND_API_KEY || ''
 }
 
 /** Admin notification email — server only */

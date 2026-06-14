@@ -5,9 +5,14 @@ import { WHATSAPP_NUMBER, getResendApiKey, getAdminEmail } from '@/lib/config'
 // Lazy initialization to avoid module-level errors during build
 let _resend: Resend | null = null
 
-export function getResend(): Resend {
+export function getResend(): Resend | null {
+  const key = getResendApiKey()
+  if (!key) {
+    console.warn('[HawkLab Email] RESEND_API_KEY is not set. Emails will be mocked.')
+    return null
+  }
   if (!_resend) {
-    _resend = new Resend(getResendApiKey())
+    _resend = new Resend(key)
   }
   return _resend
 }
@@ -56,14 +61,21 @@ export async function sendBookingConfirmation({
     </html>
   `
 
+  const resend = getResend()
+  if (!resend) {
+    console.log('[Mock Email] Booking Confirmation ->', to)
+    console.log('[Mock Email] Booking Alert ->', getAdminEmail())
+    return
+  }
+
   await Promise.all([
-    getResend().emails.send({
+    resend.emails.send({
       from: 'HawkLab <bookings@hawklab.in>',
       to,
       subject: `Your HawkLab booking is confirmed — ${ticket_no}`,
       html: customerHtml,
     }),
-    getResend().emails.send({
+    resend.emails.send({
       from: 'HawkLab Bookings <bookings@hawklab.in>',
       to: getAdminEmail(),
       subject: `New booking — ${ticket_no} | ${service_type}`,
@@ -87,7 +99,13 @@ export async function sendContactAlert({
   message,
   service_interest,
 }: ContactAlertParams) {
-  await getResend().emails.send({
+  const resend = getResend()
+  if (!resend) {
+    console.log('[Mock Email] Contact Alert ->', getAdminEmail(), 'from', email)
+    return
+  }
+
+  await resend.emails.send({
     from: 'HawkLab Contact <contact@hawklab.in>',
     to: getAdminEmail(),
     subject: `New HawkLab enquiry from ${name}`,
